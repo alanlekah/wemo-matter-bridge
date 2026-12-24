@@ -15,10 +15,12 @@ Google Home ──Matter──> Matterbridge ──HTTP──> wemo-matter-bridg
 
 ## Set up the bridge on a Pi
 
-You need Python 3.11 or newer and a Pi on the same network as the plugs. Clone or copy this repo to the Pi and run these commands inside it:
+You need Python 3.11 or newer and a Pi on the same network as the plugs. Run these commands on the Pi:
 
 ```bash
-sudo apt install python3-venv
+sudo apt install git python3-venv
+git clone https://github.com/alanlekah/wemo-matter-bridge
+cd wemo-matter-bridge
 sudo useradd --system --no-create-home --shell /usr/sbin/nologin wemo-bridge
 sudo python3 -m venv /opt/wemo-matter-bridge
 sudo /opt/wemo-matter-bridge/bin/pip install --extra-index-url https://www.piwheels.org/simple .
