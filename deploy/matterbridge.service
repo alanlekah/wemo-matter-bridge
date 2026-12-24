@@ -1,0 +1,23 @@
+[Unit]
+Description=Matterbridge
+After=network-online.target wemo-matter-bridge.service
+Wants=network-online.target
+
+[Service]
+User=matterbridge
+WorkingDirectory=/opt/matterbridge/Matterbridge
+Environment=NODE_ENV=production
+# Plugins are installed here, so that adding one needs no root.
+Environment=NPM_CONFIG_PREFIX=/opt/matterbridge/.npm-global
+Environment=NPM_CONFIG_CACHE=/opt/matterbridge/.npm-cache
+ExecStart=/opt/matterbridge/.npm-global/bin/matterbridge --service --nosudo --frontend 8283
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/matterbridge
+# Do not add PrivateNetwork, IPAddressDeny or RestrictAddressFamilies: Matter uses mDNS and IPv6.
+
+[Install]
+WantedBy=multi-user.target

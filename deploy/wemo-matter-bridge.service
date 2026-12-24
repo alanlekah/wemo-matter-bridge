@@ -1,0 +1,19 @@
+[Unit]
+Description=Wemo Matter Bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=wemo-bridge
+# Optional. The place for WEMO_BRIDGE_TOKEN=...
+EnvironmentFile=-/etc/wemo-matter-bridge.env
+ExecStart=/opt/wemo-matter-bridge/bin/wemo-matter-bridge --host 127.0.0.1 --port 8080
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+# Do not add PrivateNetwork, IPAddressDeny or RestrictAddressFamilies: discovery sends UDP multicast.
+
+[Install]
+WantedBy=multi-user.target
